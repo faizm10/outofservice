@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "regions": ["pdx1"],
+  "functions": {
+    "app/api/schedules/pulse/route.ts": { "experimentalTriggers": [{ "type": "schedule/v1beta" }] }
+  },
+  "schedules": {
+    "pulse": { "schedule": "*/15 * * * *", "function": "api/schedules/pulse" }
+  }
+}

@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+:root {
+  color-scheme: light;
+  --ink: #13202b; --on-ink: #ffffff; --soft: #465663; --faint: #5f6f7c; --solid: #ffffff;
+  --line: rgb(19 32 43 / .12); --field: rgb(19 32 43 / .28); --wash: rgb(19 32 43 / .06); --well: rgb(255 255 255 / .55);
+  --glass: rgb(248 251 252 / .66); --sheen: rgb(255 255 255 / .5); --edge: rgb(255 255 255 / .85); --rim: rgb(19 32 43 / .07); --you: #1769e8; --on-you: #ffffff; --raised: #ffffff;
+  --ground: #e6ecec; --shadow: 0 1px 2px rgb(19 40 56 / .08), 0 12px 36px -8px rgb(19 40 56 / .24);
+  --transit: #bd1e18; --road: #9a4708; --weather: #1a57b4; --development: #0d625a; --event: #7f2690; --clear: #146844;
+}
+[data-theme=dark] {
+  color-scheme: dark;
+  --ink: #eaf1f6; --on-ink: #101a23; --soft: #afbfcb; --faint: #94a6b4; --solid: #16212b;
+  --line: rgb(214 232 245 / .13); --field: rgb(214 232 245 / .28); --wash: rgb(214 232 245 / .08); --well: rgb(6 11 16 / .32);
+  --glass: rgb(20 29 38 / .6); --sheen: rgb(190 220 245 / .09); --edge: rgb(214 236 250 / .13); --rim: rgb(0 0 0 / .35); --you: #62b0ff; --on-you: #06182b; --raised: rgb(214 232 245 / .16);
+  --ground: #0f161d; --shadow: 0 1px 2px rgb(0 0 0 / .3), 0 16px 44px -8px rgb(0 0 0 / .6);
+  --transit: #ff7a6e; --road: #f2a33a; --weather: #7fbaff; --development: #45d0b8; --event: #dd9fee; --clear: #5fd39b;
+}
+@theme inline {
+  --font-sans: var(--font-sans-family), system-ui, sans-serif;
+  --color-ink: var(--ink); --color-onink: var(--on-ink); --color-soft: var(--soft); --color-faint: var(--faint); --color-solid: var(--solid); --color-ground: var(--ground); --color-you: var(--you); --color-onyou: var(--on-you); --color-raised: var(--raised);
+  --color-line: var(--line); --color-field: var(--field); --color-wash: var(--wash); --color-well: var(--well);
+  --color-transit: var(--transit); --color-road: var(--road); --color-weather: var(--weather); --color-development: var(--development); --color-event: var(--event); --color-clear: var(--clear);
+}
+html, body { height: 100%; }
+body { color: var(--ink); background: var(--solid); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+button { cursor: pointer; }
+button:disabled { cursor: default; }
+:focus-visible { outline: 2px solid var(--weather); outline-offset: 2px; border-radius: 6px; }
+summary { list-style: none; cursor: pointer; }
+summary::-webkit-details-marker { display: none; }
+details[open] > summary .chev { transform: rotate(90deg); }
+
+.group-box { border-radius: 16px; background: var(--well); box-shadow: inset 0 0 0 1px var(--line); }
+.group-box input { color-scheme: inherit; }
+
+/* One glass recipe: a lit inner edge, a dark outer rim, and enough tint to keep text at AA contrast over any part of the map. */
+.glass { background: linear-gradient(180deg, var(--sheen), transparent 120px), var(--glass); -webkit-backdrop-filter: blur(30px) saturate(1.7); backdrop-filter: blur(30px) saturate(1.7); box-shadow: inset 0 1px 0 var(--edge), inset 0 0 0 1px color-mix(in srgb, var(--edge) 55%, transparent), 0 0 0 1px var(--rim), var(--shadow); }
+@media (prefers-reduced-transparency: reduce) { .glass { background: var(--solid); -webkit-backdrop-filter: none; backdrop-filter: none; } }
+@supports not (backdrop-filter: blur(1px)) { .glass { background: var(--solid); } }
+
+.field { width: 100%; border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; font-size: 16px; background: var(--well); color: var(--ink); }
+.field::placeholder { color: var(--faint); opacity: 1; }
+.time { display: block; width: 100%; margin-top: 1px; background: transparent; font-size: 16px; font-weight: 600; color: var(--ink); outline-offset: 4px; }
+.time::-webkit-calendar-picker-indicator { opacity: .45; }
+.btn { border-radius: 14px; background: var(--you); color: var(--on-you); font-weight: 600; padding: 11px 16px; font-size: 15px; transition: opacity .15s; }
+.btn:hover { opacity: .88; }
+.btn:disabled { background: var(--raised); color: var(--soft); opacity: 1; cursor: default; }
+.link { color: var(--weather); text-decoration: underline; text-underline-offset: 2px; }
+.quiet { font-weight: 600; font-size: 14px; color: var(--soft); }
+.quiet:hover { color: var(--ink); }
+.scroll { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--field) transparent; }
+
+.maplibregl-ctrl-bottom-right { z-index: 1; }
+@media (max-width: 899px) { .maplibregl-ctrl-bottom-right { top: 60px; bottom: auto; } }
+.maplibregl-ctrl-bottom-right .maplibregl-ctrl.maplibregl-ctrl-attrib { margin: 2px 6px; }
+.maplibregl-ctrl-attrib { font-size: 10px !important; color: #243; }
+[data-theme=dark] .maplibregl-ctrl.maplibregl-ctrl-attrib { background: rgb(18 28 37 / .85); color: #afbfcb; }
+[data-theme=dark] .maplibregl-ctrl-attrib a { color: #dce7ee; }
+[data-theme=dark] .maplibregl-ctrl-attrib-button { filter: invert(1); }
+
+.scrub { -webkit-appearance: none; appearance: none; background: transparent; }
+.scrub::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 60px; background: transparent; cursor: ew-resize; }
+.scrub::-moz-range-thumb { width: 22px; height: 60px; background: transparent; border: 0; cursor: ew-resize; }
+.scrub:focus-visible { outline-offset: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .chev { transition: transform .15s; }
+  .rise { animation: rise .24s ease-out; }
+  .beat { animation: beat 1.4s ease-in-out infinite; }
+  @keyframes rise { from { opacity: 0; transform: translateY(6px); } }
+  @keyframes beat { 50% { opacity: .35; } }
+}
